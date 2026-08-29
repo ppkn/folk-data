@@ -1,0 +1,34 @@
+When /that/ wishes tidal track /track/ plays pattern /pattern/ {
+    set pattern [string trim $pattern]
+    set input "d$track $ $pattern"
+    # Wish $that is labelled "pattern: $input"
+    set fileId [open /home/folk/music/tidal-input w]
+    puts $fileId $input
+    close $fileId
+
+    On unmatch {
+        set fileId [open /home/folk/music/tidal-input w]
+        puts $fileId "d$track $ silence"
+        close $fileId
+    }
+}
+
+When /that/ wishes tidal track /track/ plays code /code/ {
+    set input [string trim $code]
+    # Wish $that is labelled "code: $input"
+    set fileId [open /home/folk/music/tidal-input w]
+    puts $fileId $input
+    close $fileId
+
+    On unmatch {
+        set fileId [open /home/folk/music/tidal-input w]
+        puts $fileId "d$track $ silence"
+        close $fileId
+    }
+}
+
+Subscribe: tidal to /tidalCode/ {
+    set fileId [open /home/folk/music/tidal-input w]
+    puts $fileId $tidalCode
+    close $fileId
+}

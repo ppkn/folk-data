@@ -1,0 +1,15 @@
+When the clock time is /t/ {
+  set time $(int($t))
+  set time [clock seconds]
+  set tick $($time % 2)
+  set sep $($tick ? ":" : " ")
+
+  set displayTime [clock format $time -format %I${sep}%M]
+
+  Claim the clock display time is $displayTime
+}
+
+When the clock display time is /time/ &\
+     /anyone/ wishes /that/ displays a clock {
+    Wish $that is labelled $time
+}
