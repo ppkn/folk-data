@@ -1,0 +1,9 @@
+set map [image load "porter_topo.png"]
+
+
+When display /any/ has width /width/ height /height/ {
+    set center [list [expr $width / 2] [expr $height / 2]]
+    set scale [expr min(double($width) / [image width $map], double($height) / [image height $map])]
+    Wish to draw an image with image $map center $center radians 0 scale $scale
+}
+

@@ -1,0 +1,33 @@
+# h: hue in degrees [0,360), s,l: saturation/lightness in [0,1]
+# returns {r g b} with each channel in [0,255]
+fn hslToRgb {h s l} {
+    set c [expr {(1 - abs(2*$l - 1)) * $s}]
+    set hp [expr {fmod($h, 360.0) / 60.0}]
+    set x [expr {$c * (1 - abs(fmod($hp, 2) - 1))}]
+    set m [expr {$l - $c/2}]
+
+    if {$hp < 1} {
+        set r1 $c; set g1 $x; set b1 0
+    } elseif {$hp < 2} {
+        set r1 $x; set g1 $c; set b1 0
+    } elseif {$hp < 3} {
+        set r1 0;  set g1 $c; set b1 $x
+    } elseif {$hp < 4} {
+        set r1 0;  set g1 $x; set b1 $c
+    } elseif {$hp < 5} {
+        set r1 $x; set g1 0;  set b1 $c
+    } else {
+        set r1 $c; set g1 0;  set b1 $x
+    }
+
+    return [list [expr {$r1 + $m}] [expr {$g1 + $m}] [expr {$b1 + $m}] 1.0]
+}
+
+When $this points up at /knob/ &\
+    knob /knob/ rotation /r/ {
+    set PI 3.14159265
+    set r $($r + $PI)
+    set r $(int($r * 180 / $PI))
+    set color [hslToRgb $r 1 0.5]
+    Wish $this is outlined $color
+}

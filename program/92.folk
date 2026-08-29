@@ -1,0 +1,4 @@
+When /p1/ has corner /corner1/ & /p2/ has corner /corner2/ {
+    Wish to draw a stroke with points [list $corner1 $corner2] width 4 color cyan
+    Wish $this is labelled [expr int([::vec2::distance $corner1 $corner2])]
+}

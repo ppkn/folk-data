@@ -1,0 +1,4 @@
+When tag $this has quad /quad/ {
+    Wish $this is labelled [quad centroid $quad]
+    Wish $this is outlined cyan
+}

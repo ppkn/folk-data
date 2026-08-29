@@ -1,0 +1,4 @@
+rd5When /hand/ is a /side/ hand {
+    Wish $this is labelled "I see a $side hand!"
+    Wish $hand is labelled HAND!!!
+}

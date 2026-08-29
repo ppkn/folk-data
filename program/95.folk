@@ -1,0 +1,6 @@
+When $this has region /r/ {
+    set center [region topleft $r]
+    Wish to draw a circle with center $center radius 10 thickness 0 filled true color green layer 2
+    Claim $this has corner $center
+}
+

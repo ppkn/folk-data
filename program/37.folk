@@ -1,0 +1,6 @@
+When the kinect has ir image /image/ at timestamp /any/ & $this has region /region/ {
+    set relativeRegion [region move $region right 200%]
+    lassign [region centroid $relativeRegion] x y
+    Wish to draw an image with image $image x $x y $y radians 0
+}
+

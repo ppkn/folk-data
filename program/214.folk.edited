@@ -1,0 +1,6 @@
+When /hand/ is a /side/ hand {
+    Wish $hand is outlined green
+    Wish $this is labelled "I see a $side hand"
+    Wish $hand is titled "HAND!!!"
+}
+

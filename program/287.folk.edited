@@ -1,0 +1,14 @@
+When the key offset is /offset/ {
+
+set code [subst -nocommands {:{
+  d6 $ slow 2 $
+      n "c3 c4 e2 e3 f2 f3 fs2 fs3 \
+        \g2 g3 a2 a3 as2 as3 b2 b3"
+      |+ n ($offset)
+      # s "supertron"
+      # gain 0.9
+:}}]
+Wish tidal track 6 plays code $code
+
+}
+

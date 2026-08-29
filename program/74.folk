@@ -1,0 +1,3 @@
+When /keyboard/ is a keyboard with /...options/ {
+    Claim $keyboard is an editor
+}

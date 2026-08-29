@@ -1,0 +1,24 @@
+set ::lastRan [clock milliseconds]
+
+Hold {
+    Claim $this current value is ""
+}
+
+set keyboardMatchStatement [list keyboard /any/ claims key /something/ is down with timestamp /t/ printable /p/]
+
+
+When {*}$keyboardMatchStatement & $this current value is /currentValue/ {
+    if { $t > $::lastRan } {
+        append currentValue $p
+        Hold {
+            Claim $this current value is $currentValue
+        }
+        set ::lastRan [clock milliseconds] 
+    }
+}
+
+When $this current value is /current/ {
+    Wish $this is labelled $current
+}
+
+Wish $this is outlined cyan

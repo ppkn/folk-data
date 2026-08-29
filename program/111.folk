@@ -1,0 +1,8 @@
+Wish $this is outlined cyan
+When /person/ is here {
+  Wish $this is labelled "$person is here :)"
+}
+
+When /nobody/ is here {
+  Wish $this is labelled "Nobody is here :("
+}

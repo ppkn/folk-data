@@ -1,0 +1,5 @@
+When $this points up at /that/ {
+    Wish $that displays image "https://folk.computer/_media/logo.png"
+}
+
+

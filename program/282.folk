@@ -1,0 +1,5 @@
+When /that/ is a /hand/ hand {
+    Wish $this is labelled "$hand seen"
+    Wish $that is outlined red
+}
+

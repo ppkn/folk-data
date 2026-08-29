@@ -1,0 +1,9 @@
+Claim $this is binoculars
+
+When $this has region /region/ {
+    Claim $this' has region [region move $region up 110%]
+}
+
+When $this' has region /any/ {
+    Wish $this' is outlined gold
+}

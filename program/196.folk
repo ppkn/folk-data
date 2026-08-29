@@ -1,0 +1,12 @@
+Wish $this is outlined blue
+
+set fileId [open "/home/folk/music/tidal-input" "w"]
+puts $fileId {d9 $ loopAt "<8 4 16>" $ chop 64 $  sound "bev*4" # cut 1
+d9 $ rev $ loopAt 8 $ chop 128 $ sound "bev"}
+close $fileId
+
+On unmatch {
+  set fileId [open "/home/folk/music/tidal-input" "w"]
+  puts $fileId {d9 $ silence}
+  close $fileId
+}

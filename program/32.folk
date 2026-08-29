@@ -1,0 +1,4 @@
+When the kinect has depth image /image/ at timestamp /any/ & $this has region /region/ {
+    lassign [region centroid $region] x y
+    Wish to draw an image with image $image x $x y $y radians 0
+}

@@ -1,0 +1,4 @@
+When $this points up at /that/ {
+    Wish $that displays image "elmo.gif"
+}
+

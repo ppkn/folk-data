@@ -1,0 +1,8 @@
+Wish tidal track 2 plays pattern {
+  s "[cr [cr - cr]]!2,bd!4" # gain 0.8
+}
+
+Wish tidal track 1 plays pattern {
+  s "[- hh]!2" # gain 2
+}
+

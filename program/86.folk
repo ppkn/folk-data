@@ -1,0 +1,6 @@
+Wish tag $this has geometry
+
+When tag $this has geometery /geom/ {
+    Wish $this is labelled $geom
+    Wish $this is outlined cyan
+}

@@ -1,0 +1,18 @@
+Hold { Claim $this has visited [list] }
+
+set ::visited [list]
+
+When $this has neighbor /country/ & /country/ is a country named /name/ {
+    lappend ::visited $name
+    set ::visited [lsort -unique $::visited]
+    Hold { Claim $this has visited $::visited }
+}
+
+When $this has visited /visited/ {
+    Wish $this is labelled $visited
+    if 0 {foreach visit $visited {
+        Wish $this is labelled $visit
+    }}
+}
+
+Wish $this is outlined gold

@@ -1,0 +1,14 @@
+When 236 is a knob &\
+     knob 236 rotation /r/ {
+    if {$r < 0} { set r [+ $r 6.283185] }
+    set snapped [expr {
+        floor($r / 6.2831 * 50) / 50
+    }]
+    Claim 236 has snapped value $r
+}
+
+When 236 has snapped value /value/ {
+    set cps [expr {$value / 2 + 0.3}]
+    Notify: tidal to "setcps $cps"
+}
+

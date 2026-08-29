@@ -1,0 +1,16 @@
+When $this points right with length 0.5 at /that/ &\
+     /that/ has camera slice /slice/ &\
+     the image library is /imageLib/ &\
+     the hand detect library is /handLib/ {
+    set handMask [$handLib handDetect $slice]
+    Hold! -keep 50ms -key [list $this hand-mask] \
+        Claim  $this has hand mask $handMask \
+        -destructor [list $imageLib imageFree $handMask]
+    On unmatch {
+        Hold! -key [list $this hand-mask] {}
+    }
+}
+
+When $this has hand mask /mask/ {
+    Wish $this displays image $mask
+}

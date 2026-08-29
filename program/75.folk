@@ -1,0 +1,10 @@
+set trek [image load "trek0.png"]
+
+When display /display/ has width /width/ height /height/ {
+    Claim display $display has center [list [expr $width / 2] [expr $height / 2]]
+}
+
+When display /display/ has center /center/ {
+    Wish to draw an image with image $trek center $center radians 0
+    Wish $this is outlined gold
+}

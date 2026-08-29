@@ -1,0 +1,13 @@
+When the key offset is /offset/ {
+
+Wish tidal track 5 plays code [subst \
+  -nocommand {:{
+  d5 $ slow 2
+     $ n "c3 - - fs3 g3 - - g2 \
+         \c3 - - fs3 g3 g2 - g3"
+     |+ n ($offset)
+     # s "supersaw" # gain 1.1
+:}}]
+
+}
+

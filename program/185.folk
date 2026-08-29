@@ -1,0 +1,13 @@
+When $this points right with length 0.5 at /that/ & \
+   /that/ has hand mask /mask/ &\
+   the image library is /imageLib/ &\
+   the image processing library is \
+   /ipLib/ {
+  set contours [$ipLib findContours $mask]
+  set w [$imageLib Image_width $mask]
+  set h [$imageLib Image_height $mask]
+  
+  set display [$ipLib drawContour $w $h $contours]
+  Wish $this displays image $display
+}
+

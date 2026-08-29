@@ -1,0 +1,33 @@
+proc completelyContains {container other} {
+    set containerMinX [lindex [region left $container] 0]
+    set containerMaxX [lindex [region right $container] 0]
+    set containerMinY [lindex [region top $container] 1]
+    set containerMaxY [lindex [region bottom $container] 1]
+
+    set otherMinX [lindex [region left $other] 0]
+    set otherMaxX [lindex [region right $other] 0]
+    set otherMinY [lindex [region top $other] 1]
+    set otherMaxY [lindex [region bottom $other] 1]
+
+    return [expr $containerMinX < $otherMinX && $containerMaxX > $otherMaxX && $containerMinY < $otherMinY && $containerMaxY > $otherMaxY]
+}
+
+
+
+When /binoculars/ is binoculars & /binoculars/ has region /region/ {
+    Wish $binoculars is outlined gold
+    set top [region top $region]
+    lassign $top x y
+    set newRegion [region fromRect $x [expr $y - 145] 350 250]
+    Claim viewport has region $newRegion
+}
+
+When viewport has region /any/ {
+    Wish viewport is outlined green
+}
+
+When /picture/ is a zoomable picture & /picture/ has region /container/ & viewport has region /region/ {
+    if { [completelyContains $container $region] } {
+        Wish $picture is outlined green
+    }
+}

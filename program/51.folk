@@ -1,0 +1,13 @@
+Wish $this is outlined green
+
+When $this has region /region/ {
+    set center [region centroid $region]
+    set waldo [image load "/home/folk/images/wheres_waldo.jpg"]
+    set width [image width $waldo]
+    set height [region height $region]
+    set scale [expr { [region height $region] / [image height $waldo] }]
+    Wish $this is labelled "Center: $center Width: $width Height: $height"
+    Wish $this displays image $waldo with scale $scale
+}
+
+if { 0 } { Wish $this displays image "/home/folk/images/wheres_waldo.jpg" }

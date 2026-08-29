@@ -1,0 +1,6 @@
+When $this points up at /that/ &\
+     /that/ has resolved geometry /geom/ {
+    Wish $this is titled $geom
+    Wish $that is outlined yellow
+}
+

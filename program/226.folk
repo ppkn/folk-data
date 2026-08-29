@@ -1,0 +1,32 @@
+Expect! the quad library is /quadLib/
+Expect! the pose library is /poseLib/
+
+When the quad changer is /quadChange/ &\
+     display /disp/ has width /dispWidth/ \
+                        height /dispHeight/ &\
+     display /disp/ has intrinsics /dispIntrin/ {
+    When /lHand/ is a left hand &\
+         /rHand/ is a right hand {
+      When tag $lHand has quad /lQuad/ &\
+           tag $rHand has quad /rQuad/ {
+        fn quadChange
+        set lQuad [quadChange $lQuad "display $disp"]
+        set rQuad [quadChange $rQuad "display $disp"]
+        set lPos [$poseLib project \
+            $dispIntrin $dispWidth $dispHeight \
+            [$quadLib centroid $lQuad]]
+        set rPos [$poseLib project \
+            $dispIntrin $dispWidth $dispHeight \
+            [$quadLib centroid $rQuad]]
+        
+        Hold! -keep 100ms -key [list $lHand $rHand] {
+            Wish to draw a line onto $disp with \
+                 points [list $lPos $rPos] width 4 color green
+        }
+      }
+      On unmatch {
+        Hold! -key [list $lHand $rHand] {}      
+      }
+    }
+}
+

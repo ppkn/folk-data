@@ -1,0 +1,4 @@
+Wish tidal track 9 plays pattern {
+    loopAt "<8 4 16>" $ chop 64 $ sound "bev*4" # cut 1 
+}
+

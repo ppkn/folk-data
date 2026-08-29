@@ -1,0 +1,6 @@
+When /knob/ is a knob &\
+     knob /knob/ x /x/ &\
+     knob /knob/ y /y/ &\
+     knob /knob/ r /r/ {
+    Wish $this is labelled "r $r x $x y $y"
+}

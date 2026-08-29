@@ -1,0 +1,18 @@
+When /sun/ is the sun &\
+     /sun/ has region /region/ {
+    set center [region centroid [region move $region right 135%]]
+    Wish to draw a circle with center $center radius 30 thickness 0 filled true color gold
+    Claim $this has center $center
+}
+
+
+set radius 150
+
+
+
+When $this has center /center/ &\
+     the clock time is /t/ {
+    set position [list [expr sin($t) * $radius] [expr cos($t) * $radius]]
+    Wish to draw a circle with center [vec2::add $center $position] radius 10 thickness 0 filled true color white    
+}
+

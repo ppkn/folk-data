@@ -1,0 +1,6 @@
+Wish $this has neighbors
+Wish $this is outlined cyan
+
+When $this has neighbor /neighbor/ & /neighbor/ is a /thing/ {
+    Wish $this is labelled $thing
+}

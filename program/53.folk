@@ -1,0 +1,21 @@
+set waldo [image load "/home/folk/images/wheres_waldo.jpg"]
+
+proc regionFromImage { image center } {
+    set width [image width $image]
+    set height [image height $image]
+    lassign $center x y
+    return [region fromRect $x $y $width $height]
+}
+
+When $this has region /region/ & /magnifier/ is a magnifying glass & /magnifier/ has region /magnifierRegion/ {
+    set imageRegion [regionFromImage $waldo [region centroid $region]]
+    lassign $imageRegion vertices edges
+    loopRegion $edges $vertices 3 cyan; # outlined
+    lassign [region topleft $imageRegion] imageX imageY
+    lassign [region topleft $magnifierRegion] glassX glassY
+    set x [expr max(($glassX - $imageX),0)]
+    set y [expr max(($glassY - $imageY),0)]
+    set width [region width $magnifierRegion]
+    set height [region height $magnifierRegion]
+    Wish to draw an image with image [image subimage $waldo $x $y $width $height] center [region centroid $magnifierRegion] radians 0
+}

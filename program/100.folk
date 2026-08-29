@@ -1,0 +1,5 @@
+When $this has region /region/ {
+  lassign [region centroid $region] x y
+  set center [list [expr $x + 300] $y]
+  Wish to draw a circle with center $center thickness 0 filled true color gold radius 50
+}

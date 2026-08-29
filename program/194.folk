@@ -1,0 +1,5 @@
+When the clock time is /t/ {
+    set time [clock format $(int($t)) -format "%I:%M"]
+    Wish $this is labelled $time
+}
+

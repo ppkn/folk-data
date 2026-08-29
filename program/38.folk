@@ -1,0 +1,3 @@
+When keyboard /any/ claims key /something/ is down with timestamp /t/ printable /p/ {
+    Wish $this is labelled "$t $p"
+}

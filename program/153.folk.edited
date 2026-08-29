@@ -1,0 +1,7 @@
+# blank
+Wish tag $this is stabilized
+When $this has quad /quad/ {
+    set topLeft [lindex $quad 1 0]
+    Wish $this is labelled \
+        [join [split $topLeft " "] "\n"]
+}

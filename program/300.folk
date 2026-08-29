@@ -1,0 +1,7 @@
+Wish tidal track 5 plays code {:{
+  d5 $ slow 2
+     $ n "c3 - - fs3 g3 - - g2 \
+         \c3 - - fs3 g3 g2 - g3"
+     # s "supersaw" # gain 1.1
+:}}
+

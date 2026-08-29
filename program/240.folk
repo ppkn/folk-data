@@ -1,0 +1,4 @@
+When $this points up at /that/ &\
+     /that/ has camera slice /slice/ {
+    Wish $this displays camera slice $slice
+}

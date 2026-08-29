@@ -1,0 +1,5 @@
+When camera /any/ has frame /frame/ at timestamp /any/ &\
+     display /any/ has width /width/ height /height/ {
+    Wish to draw an image with image $frame center "[/ $width 2] [/ $height 2]" radians 0
+    Wish $this is labelled "$width $height"
+}

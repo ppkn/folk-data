@@ -1,0 +1,6 @@
+Wish $this is outlined cyan
+
+
+When /that/ wishes to play audio /file/ {
+    Wish $this is labelled "Playing $file"
+}

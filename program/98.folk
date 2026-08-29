@@ -1,0 +1,8 @@
+When /p1/ has corner /corner1/ & /p2/ has corner /corner2/ {
+    if { $p1 == $p2 } { return }
+    Wish to draw a stroke with points [list $corner1 $corner2] width 4 color 0x777777 layer 1
+    set center [::vec2::midpoint $corner1 $corner2]
+    set distance [expr [::vec2::distance $corner1 $corner2] / 270]
+    Wish to draw text with position $center text [format "%.2f miles" $distance] anchor bottom layer 3 color black
+}
+

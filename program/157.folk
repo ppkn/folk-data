@@ -1,0 +1,6 @@
+Wish $this is outlined purple
+
+When the program save directory is /saveDir/ {
+    Wish $this is titled $saveDir
+}
+

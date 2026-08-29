@@ -1,0 +1,6 @@
+Wish $this is outlined cyan
+
+When button is pressed {
+    Wish $this is labelled Daniel!
+}
+

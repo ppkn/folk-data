@@ -1,0 +1,15 @@
+When /someone/ wishes to draw a trek with index /index/ & display /any/ has width /width/ height /height/ {
+    set trek [image load "trek${index}.png"]
+    set center [list [expr $width / 2] [expr $height / 2]]
+    set scale [expr {min(double($width) / [image width $trek], double($height) / [image height $trek])}]
+    Wish to draw an image with image $trek center $center scale $scale radians 0    
+}
+
+When /slider/ is a trek slider & /slider/ has region /r/ & display /any/ has width /width/ height /height/ {
+    set x [lindex [region top $r] 0]
+    set index [expr int(min(max(floor($x / $width * 14), 0), 14))]
+    Wish to draw a trek with index $index
+}
+
+
+

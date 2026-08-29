@@ -1,0 +1,6 @@
+Claim printer tm-l90 is a receipt printer
+Claim printer tm-l90 is the default printer
+Claim tm-l90 is at 192.168.27.3
+Claim tm-l90 has tag geometry {tagSize 18mm left 17mm right 53mm top 20mm bottom 83mm}
+
+Wish to draw a circle onto $this with center {0.002 0.02} radius 0.001 thickness 0.001 color green filled true

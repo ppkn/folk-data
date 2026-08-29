@@ -1,0 +1,13 @@
+Wish tidal track 1 plays code {:{
+  d1 $ slow 2 $
+      s "extra - - extra - - extra - \
+        \- - extra - - extra - -"
+:}}
+
+Wish tidal track 2 plays code {
+  d2 $ s "extra:1!8"
+}
+
+Wish tidal track 3 plays code {
+  d3 $ s "[bd - - bd]!2"
+}

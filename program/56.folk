@@ -1,0 +1,18 @@
+set image [image load "/home/folk/images/footprints.jpg"]
+set ::lastSeen [clock seconds]
+
+Hold {
+    Claim $this has footprints {}
+}
+
+When /boots/ is boots & /boots/ has region /region/ & $this has footprints /footprints/ & the clock time is /t/ {
+    set t [int $t]
+    if {($t > $::lastSeen)} {
+        lappend footprints [region centroid $region]
+        Hold { Claim $this has footprints $footprints }
+        set ::lastSeen [clock seconds]
+    }
+    foreach footprint $footprints {
+        Wish to draw an image with image $image center $footprint scale 0.15 radians 0
+    }
+}

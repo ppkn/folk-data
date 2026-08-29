@@ -1,0 +1,6 @@
+Wish $this is outlined blue
+Wish $this is labelled "I'm a resizable program"
+
+When the default program geometry is /geom/ {
+    Wish $this is labelled $geom
+}

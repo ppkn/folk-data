@@ -1,0 +1,28 @@
+Wish $this is outlined cyan
+set ::lastRan [clock milliseconds]
+set ::currentValue ""
+proc sortByTimestamp {a b} {
+    set tA [dict get $a t]
+    set tB [dict get $b t]
+    return [expr { $tA - $tB}]
+}
+On unmatch {
+    set ::currentValue ""
+}
+
+When the collected matches for [list keyboard /any/ claims key /something/ is down with timestamp /t/ printable /p/] are /matches/ {
+    set matches [lsort -command sortByTimestamp $matches]
+    foreach match $matches {
+        set timestamp [dict get $match t]
+        set letter [dict get $match p]
+        if { $timestamp > $::lastRan } {
+            set ::lastRan $timestamp
+            append ::currentValue $letter
+        }
+    }
+    Hold { Claim $this current value is $::currentValue }
+}
+
+When $this current value is /current/ {
+    Wish $this is labelled $current
+}
